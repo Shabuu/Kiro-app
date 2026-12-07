@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "TSX Comment Review",
+  "description": "When a TSX file is saved, checks whether its comments follow best practices and adds missing ones directly in the file.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A TSX file was just saved. Review its comments against best practices. Good commenting means: a brief JSDoc-style comment on each exported component, hook, and non-trivial function describing its purpose, props, and return value where not obvious; short comments explaining the \"why\" behind non-obvious logic, side effects, workarounds, and complex conditionals; and no comments that restate obvious code. If the commenting is lacking, add concise comments directly in the file. Do not change any code behavior, logic, or formatting beyond adding comments. Do not remove existing useful comments. If the commenting is already adequate, make no changes."
+  }
+}
